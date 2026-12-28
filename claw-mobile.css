@@ -529,3 +529,16 @@ button, a { touch-action: manipulation; }
     display: block;
   }
 }
+
+/* ============================================================
+   MOBILE PASS 7 — menu agrupado e centrado (≤760px)
+   ============================================================ */
+@media (max-width: 760px) {
+  .nav nav {
+    justify-content: center;
+    padding: 96px 24px max(30px, env(safe-area-inset-bottom));
+  }
+  .nav nav .menu-links { margin: 0; }
+  .nav nav a { min-height: 60px; }
+  .nav nav .language-toggle { margin-top: 26px; }
+}
