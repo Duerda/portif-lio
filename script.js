@@ -46,7 +46,9 @@ const backTop = document.querySelector('.back-top');
 function updateScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if (pageProgress) pageProgress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-  backTop?.classList.toggle('show', window.scrollY > 650);
+  const nearEnd = max > 0 && (window.scrollY / max) > .82;
+  backTop?.classList.toggle('show', nearEnd);
+  document.body.classList.toggle('backtop-ready', nearEnd);
 }
 window.addEventListener('scroll', updateScroll, { passive: true });
 backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));

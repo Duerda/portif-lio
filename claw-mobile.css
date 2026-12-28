@@ -295,3 +295,237 @@ button, a { touch-action: manipulation; }
   .claw-lights i, .claw-prize.is-target .plush { animation: none; }
   .claw-cable, .claw-head, .claw-arm { transition-duration: .01ms; }
 }
+
+/* ============================================================
+   MOBILE PASS 2 — leitura e toque no celular (≤760px)
+   Só layout/ritmo/espaçamento. Não altera o desktop.
+   ============================================================ */
+@media (max-width: 760px) {
+  /* --- cabeçalho + menu em tela cheia --- */
+  .nav nav {
+    position: fixed; left: 0; right: 0; top: 0; height: 100dvh; max-height: none;
+    padding: 96px 22px max(28px, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 4px;
+    background: linear-gradient(180deg, #f4fbfc, #e3f0f3);
+    border-bottom: 3px solid var(--deep);
+    transform: translateY(-102%); transition: transform .32s cubic-bezier(.32,.72,.24,1);
+  }
+  .nav.nav-open nav, .nav nav.open, .nav nav.is-open { transform: translateY(0); }
+  .nav nav a {
+    min-height: 58px; display: flex; align-items: center; padding: 0 6px;
+    font-size: 15px; letter-spacing: .06em; border-bottom: 1px solid rgba(25,63,98,.14);
+  }
+  .nav nav a:last-of-type { border-bottom: 0; }
+  .language-toggle { margin-top: 18px; align-self: flex-start; min-height: 46px; padding: 4px; }
+  .language-toggle button { min-width: 48px; min-height: 38px; }
+  .menu-toggle { position: relative; z-index: 60; }
+
+  /* --- ritmo das seções: menos ar morto, títulos que cabem --- */
+  .manifesto, .skills, .projects, .game-section, .experience, .contact { padding: 52px 18px; }
+  .section-top { display: block; margin-bottom: 22px; }
+  .section-top > span:first-child { display: inline-block; }
+  .side-note {
+    display: block; margin-top: 8px; text-align: left;
+    font-size: 15px; line-height: 1.45; max-width: 34ch;
+  }
+  .eyebrow { font-size: 11px; letter-spacing: .14em; }
+  .manifesto-title h2, .skills-intro h2, .projects-intro h2,
+  .game-heading h2, .experience-grid h2, .contact-paper h2 {
+    font-size: clamp(34px, 10vw, 46px); line-height: 1.04; letter-spacing: -.03em;
+  }
+  .manifesto-text, .skills-intro > p, .projects-intro > p,
+  .game-heading > p, .experience-grid p, .contact-paper > p {
+    font-size: 16px; line-height: 1.72;
+  }
+  .manifesto-grid, .experience-grid { gap: 26px; }
+  .manifesto-grid { margin-top: 30px; }
+
+  /* --- hero: CTAs tocáveis e foto sem empurrar tudo --- */
+  .hero { padding: 34px 18px 44px; }
+  .hero-cta { gap: 10px; }
+  .hero-cta .btn.solid { min-height: 56px; font-size: 13px; }
+  .hero-cta .link {
+    flex: 1 1 30%; min-height: 50px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper);
+    font-size: 12px; font-weight: 700; padding: 10px 12px;
+  }
+  .hero-index { gap: 8px; }
+  .hero-index .mono { min-height: 34px; display: inline-flex; align-items: center; font-size: 10px; padding: 6px 10px; }
+  .hero-collage { margin-top: 22px; }
+  .hero-collage img { max-height: 340px; object-fit: cover; width: 100%; }
+
+  /* --- máquina de garra mais enxuta no celular --- */
+  .claw-legend { margin-top: 20px; gap: 6px; }
+  .claw-legend > span { padding: 9px 10px; font-size: 10px; }
+  .claw-machine { margin-top: 14px; border-radius: 22px; }
+  .claw-marquee { padding: 16px 14px 12px; gap: 10px; }
+  .claw-marquee-copy { flex-basis: 100%; }
+  .claw-sub { font-size: 13px; }
+  .claw-score { width: 100%; }
+  .claw-score span { flex: 1; min-width: 0; }
+  .claw-prizes { padding: 96px 6px 52px; }
+  .claw-prize { width: 62px; height: 70px; }
+  .claw-prize .plush { width: 54px; height: 54px; font-size: 22px; }
+  .claw-prize .plush-name { font-size: 8px; }
+  .claw-controls { gap: 10px; }
+  .claw-move button { width: 62px; height: 62px; }
+  .claw-drop-btn { flex-basis: 100%; order: 3; min-height: 60px; font-size: 14px; }
+  .claw-reset-btn { order: 4; min-height: 46px; }
+  .claw-detail { padding: 16px; }
+  .claw-detail-copy p:last-child { font-size: 14.5px; }
+
+  /* --- módulos em detalhes: 1 coluna legível --- */
+  .skills-workspace { padding: 18px 14px; }
+  .tool-panel { padding: 20px 16px; }
+  .tool-list li { font-size: 14px; line-height: 1.55; padding: 10px 0; }
+  .skill-system-bar { flex-wrap: wrap; gap: 8px; }
+
+  /* --- projetos: estatísticas juntas, mídia proporcional --- */
+  .project-stats, .stats-row, .projects-stats { gap: 18px; }
+  .project-stats b, .stats-row b, .projects-stats b { font-size: clamp(38px, 11vw, 52px); }
+  .project-media, .design-media { height: auto; aspect-ratio: 16 / 9; }
+  .project-media img, .design-media img { width: 100%; height: 100%; object-fit: cover; }
+  .project-info { padding: 20px 18px 18px; }
+  .project-info p { font-size: 15.5px; line-height: 1.7; }
+  .case-columns { grid-template-columns: 1fr; gap: 12px; }
+  .chips span { min-height: 34px; display: inline-flex; align-items: center; padding: 6px 11px; font-size: 11px; }
+
+  /* --- jogo Vista a Dev --- */
+  .vista-game-section .mimi-choice { min-height: 52px; font-size: 13px; }
+  .vista-game-section .vista-stage img, .vista-game-section .vista-stage canvas { max-width: 100%; height: auto; }
+
+  /* --- contato + rodapé tocáveis --- */
+  .contact-links { gap: 12px; }
+  .contact-links .btn.light, .contact-links > a:not(.btn) {
+    min-height: 50px; display: inline-flex; align-items: center; padding: 12px 16px; font-size: 13px;
+  }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; }
+  .back-top { width: 48px; height: 48px; }
+}
+
+@media (max-width: 380px) {
+  .claw-prize { width: 56px; height: 66px; }
+  .claw-prize .plush { width: 50px; height: 50px; font-size: 20px; }
+  .claw-move button { width: 58px; height: 58px; }
+}
+
+/* ============================================================
+   MOBILE PASS 3 — correções finas após auditoria visual (≤760px)
+   ============================================================ */
+@media (max-width: 760px) {
+  /* menu: links em largura total, com respiro no fim (sem vão vazio estranho) */
+  .nav nav {
+    justify-content: flex-start;
+    padding: 104px 24px max(30px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+  .nav nav a { width: 100%; min-height: 64px; font-size: 16px; }
+  .language-toggle { margin-top: 22px; }
+
+  /* nota lateral: sem o teto de 42% herdado de outras folhas */
+  .side-note { max-width: 100%; font-size: 16px; line-height: 1.5; }
+
+  /* “Sobre”: selo menor e texto logo abaixo do título (sem buraco) */
+  .manifesto-grid { margin-top: 18px; gap: 20px; }
+  .manifesto-text { margin-top: 0; }
+  .manifesto-title .badge, .manifesto-title .seal, .manifesto-title .stamp {
+    width: 92px; height: 92px; font-size: 11px;
+  }
+
+  /* hero: foto menor no celular para o topo não virar um pôster gigante */
+  .hero-collage { min-height: 0; }
+  .hero-collage .frame { width: min(210px, 58vw); }
+  .hero-collage img { max-height: 280px; }
+
+  /* projetos: mídia presa à largura do card (mata o vazamento de 430px) */
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-card { min-width: 0; }
+  .project-media, .design-media {
+    width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9;
+  }
+  .project-media img, .design-media img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  /* módulos de habilidades: nada de painel estourando a largura */
+  .skills-workspace { grid-template-columns: minmax(0, 1fr); }
+  .tool-panel { min-width: 0; }
+}
+
+/* ============================================================
+   MOBILE PASS 4 — menu sem vão vazio, nota lateral, hero e contato (≤760px)
+   ============================================================ */
+@media (max-width: 760px) {
+  /* menu em tela cheia, mas com os itens distribuídos (nada de vão vazio) */
+  .nav nav {
+    justify-content: space-between;
+    padding: 104px 24px max(34px, env(safe-area-inset-bottom));
+  }
+  .nav nav .menu-links {
+    display: flex; flex-direction: column; width: 100%;
+    margin: auto 0; /* centra o bloco no espaço livre */
+  }
+  .nav nav a { min-height: 68px; font-size: 17px; }
+  .nav nav .language-toggle { align-self: flex-start; margin-top: 0; }
+
+  /* nota lateral: vence o max-width:42% de outras folhas e ignora o <br> fixo */
+  .section-top .side-note, span.side-note.mono {
+    max-width: 100% !important; width: 100%;
+    font-size: 16px; line-height: 1.5; letter-spacing: .02em;
+  }
+
+  /* hero: foto menor no celular */
+  .hero-collage { min-height: 0; }
+  .hero-collage .frame { width: min(176px, 48vw) !important; height: auto !important; }
+  .hero-collage img { max-height: 232px; height: auto; }
+
+  /* contato: links secundários viram botões tocáveis (não sublinhados finos) */
+  .contact-links > a:not(.btn) {
+    border: 1.5px solid rgba(255,255,255,.75); border-radius: 999px;
+    padding: 12px 18px; min-height: 50px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; text-decoration: none;
+    background: rgba(255,255,255,.08);
+  }
+  .contact-links .btn.light { min-height: 54px; padding: 14px 22px; font-size: 13px; }
+
+  /* bandeja da coleção: chips tocáveis de verdade */
+  .claw-chip {
+    min-height: 44px; padding: 9px 14px 9px 10px; font-size: 11px; gap: 8px;
+  }
+  .claw-chip i { width: 24px; height: 24px; font-size: 12px; }
+}
+
+/* ============================================================
+   MOBILE PASS 5 — imagens dos projetos, experiência e botão topo (≤760px)
+   ============================================================ */
+@media (max-width: 760px) {
+  /* imagens dos projetos são quase quadradas: nada de faixa 16/9 cortando o miolo */
+  .project-media, .design-media { aspect-ratio: 4 / 3; }
+  .project-media img, .design-media img { object-position: center; }
+  .design-card .project-media img { object-fit: contain; background: #fff; }
+
+  /* experiência: respiro no topo do bloco azul (título nunca encosta no cabeçalho) */
+  .experience-grid { padding-top: 34px; }
+  .experience-grid h2 { line-height: 1.08; padding-top: 2px; }
+
+  /* voltar ao topo: só perto do fim da página, nunca por cima do conteúdo */
+  .back-top { opacity: 0; visibility: hidden; pointer-events: none; }
+  body.backtop-ready .back-top { opacity: 1; visibility: visible; pointer-events: auto; }
+  .back-top.show { opacity: 0; visibility: hidden; pointer-events: none; }
+  body.backtop-ready .back-top.show { opacity: 1; visibility: visible; pointer-events: auto; }
+}
+
+/* ============================================================
+   MOBILE PASS 6 — imagens dos projetos inteiras no celular (≤760px)
+   ============================================================ */
+@media (max-width: 760px) {
+  .project-media, .design-media { aspect-ratio: auto; min-height: 0 !important; height: auto !important; }
+  .project-media img, .design-media img {
+    position: static; inset: auto;
+    width: 100%; height: auto; max-height: 300px;
+    object-fit: contain; object-position: center;
+    background: var(--mist, #dfeef2);
+    display: block;
+  }
+}
