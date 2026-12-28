@@ -2,6 +2,15 @@
 
 Este site é estático: o conteúdo principal fica em `index.html`, os estilos em `style.css` e as interações e textos do seletor de idioma em `script.js`.
 
+## Máquina de garra de habilidades
+
+A seção de skills (`#skills`) tem uma máquina de garra interativa: cada pelúcia é uma habilidade, e a coleção do visitante fica salva no navegador (`localStorage`, chaves `claw-collected` e `claw-attempts`).
+
+- **Estrutura:** a máquina fica em `index.html` (busque por `claw-machine`); os estilos dela e os ajustes de celular estão em `claw-mobile.css`, carregado por último para poder sobrescrever os demais estilos.
+- **Dados das habilidades:** a lista `SKILLS` em `claw.js` define `id`, nome, ícone, módulo (`build`, `connect`, `design` ou `deliver`), nível e descrição de cada prêmio. Para adicionar ou editar uma habilidade, altere esse array — a grade, a bandeja da coleção e o contador `0/24` se ajustam sozinhos.
+- **Textos PT/EN:** os rótulos da máquina ficam nos objetos `PT` e `EN` em `claw.js`; a função `updateClawLabels()` é chamada por `script.js` ao trocar o idioma.
+- **Controles:** setas do teclado, botões ◀ ▶, arraste no vidro ou toque/clique direto na pelúcia. O botão **PEGAR** usa a pelúcia que estiver sob a garra.
+
 ## Alterar textos
 
 1. Abra o repositório `Duerda/portif-lio` no GitHub e entre em `index.html`.
@@ -26,4 +35,4 @@ O link aparece no topo e na seção de contato. Procure `linkedin.com/in/` em `i
 
 ## Ajustar o visual
 
-As cores e componentes principais ficam no começo de `style.css`, em `:root`. As regras para telas menores estão nos blocos `@media`; mantenha o layout legível em celular ao alterar larguras, espaçamentos ou tipografia.
+As cores e componentes principais ficam no começo de `style.css`, em `:root`. As regras para telas menores estão nos blocos `@media`; mantenha o layout legível em celular ao alterar larguras, espaçamentos ou tipografia. Os ajustes específicos de celular e da máquina de garra ficam em `claw-mobile.css` (carregado por último) — prefira editar ali quando o ajuste for só de telas pequenas.
