@@ -23,10 +23,10 @@
   const SPEED = reduced ? 9999 : 1; // multiplicador (reduzido = quase instantâneo)
 
   const MODULES = {
-    build:  { label: 'Construir', en: 'Build',  color: '#3e8ba8' },
-    connect:{ label: 'Conectar',  en: 'Connect', color: '#14957f' },
-    design: { label: 'Desenhar',  en: 'Design', color: '#e86a92' },
-    deliver:{ label: 'Entregar',  en: 'Deliver', color: '#e9a13b' }
+    build:  { label: 'Construir', en: 'Build',  color: '#3978D5' },
+    connect:{ label: 'Conectar',  en: 'Connect', color: '#153B75' },
+    design: { label: 'Desenhar',  en: 'Design', color: '#A9CCFF' },
+    deliver:{ label: 'Entregar',  en: 'Deliver', color: '#18253A' }
   };
 
   const SKILLS = [
@@ -194,6 +194,34 @@
     posX = Math.max(m, Math.min(glassW() - m, posX));
   }
 
+
+  // Prova no portfólio: habilidade -> projeto relacionado (abre o estudo de caso)
+  const PROOF = {
+    html5:'universyn', css3:'universyn', js:'checknet', php:'cafeteria', react:'siimpla', rn:'siimpla',
+    firebase:'tcchat', firestore:'tcchat', sql:'tcchat', auth:'tcchat', crud:'siimpla', db:'tcchat',
+    figma:'nutrify', canva:'cafeteria', uiux:'nutrify', indesign:'cafeteria', photoshop:'nutrify', adobe:'tcchat-design',
+    git:'siimpla', github:'universyn', vercel:'siimpla', capcut:'cafeteria', responsive:'universyn', deploy:'checknet'
+  };
+  const PROOF_LABEL = { pt:'Ver a prova no projeto', en:'See the proof in the project' };
+  function proofRow(skill) {
+    const key = PROOF[skill.id]; if (!key) return null;
+    const card = document.querySelector(`.project-card[data-project="${key}"]`);
+    const name = card?.querySelector('h3')?.textContent || key;
+    const row = document.createElement('div'); row.className = 'claw-detail-proof';
+    const lab = document.createElement('span'); lab.className = 'mono';
+    lab.textContent = (window.setPortfolioLanguage?.() === 'en' ? 'RELATED PROJECT' : 'PROJETO RELACIONADO');
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'claw-proof-btn';
+    btn.textContent = `${PROOF_LABEL[window.setPortfolioLanguage?.() === 'en' ? 'en' : 'pt']} — ${name} ↗`;
+    btn.setAttribute('aria-label', `${lab.textContent}: ${name}`);
+    btn.addEventListener('click', () => {
+      if (card) {
+        card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+        setTimeout(() => card.querySelector('.project-expand')?.click(), reduced ? 60 : 650);
+      }
+    });
+    row.append(lab, btn); return row;
+  }
+
   function showDetail({ kicker, title, desc, skill }) {
     if (!detail) return;
     const icon = detail.querySelector('.claw-detail-icon');
@@ -211,6 +239,8 @@
       if (!level) { level = document.createElement('span'); level.className = 'claw-detail-level'; p.after(level); }
       level.textContent = skill.level;
       level.hidden = false;
+      detail.querySelector('.claw-detail-proof')?.remove();
+      const pr = proofRow(skill); if (pr) level.after(pr);
     } else {
       detail.style.removeProperty('--m');
       icon.textContent = '✦';

@@ -1,0 +1,162 @@
+/* ============================================================
+   ET. CREATIVE STUDIO — camada de identidade (Opção A)
+   Evolução segura sobre o site atual: paleta azul/branco,
+   Manrope/Inter/JetBrains Mono, etiquetas editoriais,
+   Duda pixel art e máquina 2.5D. Nada de layout reescrito.
+   ============================================================ */
+:root{
+  --et-deep:#153B75; --et-electric:#3978D5; --et-soft:#A9CCFF;
+  --et-ice:#EAF2FF; --et-cloud:#F8FAFE; --et-ink:#18253A;
+  /* remapeia as variáveis existentes para a paleta ET */
+  --paper:#F8FAFE; --ink:#18253A; --blue:#3978D5; --deep:#153B75;
+  --sky:#A9CCFF; --mist:#EAF2FF; --line:#C7DBFA; --muted:#5B6B84;
+  --serif:'Manrope',sans-serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  --display:'Manrope',sans-serif;
+  --scrap-paper:#F8FAFE; --scrap-sheet:#FFFFFF; --scrap-wash:#EAF2FF;
+  --scrap-blue:#3978D5; --scrap-sky:#A9CCFF; --scrap-ink:#153B75; --scrap-line:#C7DBFA;
+  --scrap-display:'Manrope',sans-serif; --scrap-body:'Inter',system-ui,sans-serif; --scrap-mono:'JetBrains Mono',monospace;
+}
+html{background:var(--et-cloud)}
+body{background:var(--et-cloud);color:var(--et-ink);font-family:'Inter',system-ui,sans-serif}
+h1,h2,h3,.hero h1,.manifesto h2,.projects-intro h2{font-family:'Manrope',sans-serif;letter-spacing:-.02em}
+.mono,.eyebrow,.section-top>span:first-child{font-family:'JetBrains Mono',monospace}
+/* fundo editorial sutil: grade fina + manchas azuis */
+body::before{background:
+  radial-gradient(900px 480px at 85% -5%, rgba(57,120,213,.14), transparent 60%),
+  radial-gradient(700px 420px at -10% 30%, rgba(169,204,255,.20), transparent 60%),
+  linear-gradient(var(--et-cloud),var(--et-cloud))}
+/* ---------- header / logo ET ---------- */
+.nav{background:rgba(248,250,254,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.logo span{background:var(--et-deep);color:#fff;font-family:'Manrope',sans-serif;border-radius:10px}
+.logo b{font-family:'Manrope',sans-serif;color:var(--et-deep)}
+.logo b i{color:var(--et-electric)}
+nav a{font-family:'Inter',sans-serif;color:var(--et-ink)}
+nav a:hover{color:var(--et-electric)}
+.language-toggle{border-color:var(--et-deep);color:var(--et-deep);font-family:'JetBrains Mono',monospace}
+.language-active{background:var(--et-deep);color:#fff}
+/* ---------- etiquetas técnicas ET ---------- */
+.et-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1.5px solid var(--et-deep);
+  background:#fff;color:var(--et-deep);font:700 10px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:3px 3px 0 var(--et-soft)}
+.et-tag::before{content:'';width:7px;height:7px;background:var(--et-electric);box-shadow:0 0 0 2px var(--et-ice)}
+.et-tag--solid{background:var(--et-deep);color:#fff;box-shadow:3px 3px 0 var(--et-electric)}
+.et-tag--solid::before{background:var(--et-soft);box-shadow:none}
+/* ---------- HERO ---------- */
+.hero .eyebrow{color:var(--et-electric)}
+.hero h1{color:var(--et-deep);font-weight:800;line-height:.98}
+.hero h1 em{color:var(--et-electric);font-style:normal;position:relative}
+.hero-intro{color:#33445E}
+.hero-cta .btn.solid{background:var(--et-deep);color:#fff;border-color:var(--et-deep);box-shadow:5px 5px 0 var(--et-soft)}
+.hero-cta .btn.solid:hover{background:var(--et-electric);box-shadow:5px 5px 0 var(--et-deep)}
+.hero-cta .link{color:var(--et-deep);border-color:var(--et-soft)}
+.hero-cta .link:hover{border-color:var(--et-deep);color:var(--et-electric)}
+.hero-index{color:var(--et-deep);border-top-color:var(--line)}
+.hero-index span::before{background:var(--et-electric)}
+/* moldura da foto ganha etiqueta ET */
+.hero-collage .frame{border-color:var(--et-deep);box-shadow:10px 10px 0 var(--et-soft)}
+.hero-collage .frame>span{color:var(--et-deep);font-family:'JetBrains Mono',monospace}
+.hero-collage .frame>span i{color:var(--et-electric)}
+.tape{background:repeating-linear-gradient(45deg,var(--et-soft) 0 8px,var(--et-ice) 8px 16px);opacity:.85}
+.sticker-cloud{color:var(--et-electric)}
+/* cena da Duda no hero */
+.duda-hero-scene{position:absolute;right:-6px;bottom:-14px;z-index:6;width:min(46%,230px);pointer-events:none}
+.duda-hero-scene img{width:100%;height:auto;display:block;image-rendering:pixelated;filter:drop-shadow(6px 8px 0 rgba(21,59,117,.18))}
+.duda-hero-card{position:absolute;left:-10px;bottom:26px;z-index:7;background:#fff;border:1.5px solid var(--et-deep);
+  box-shadow:4px 4px 0 var(--et-soft);padding:8px 11px;max-width:190px}
+.duda-hero-card b{display:block;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--et-deep)}
+.duda-hero-card span{font-size:11px;line-height:1.35;color:#33445E}
+.et-scroll-hint{position:absolute;left:0;bottom:-34px;display:flex;align-items:center;gap:10px;
+  font:600 9px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--et-electric)}
+.et-scroll-hint::after{content:'';width:44px;height:1.5px;background:var(--et-electric)}
+@keyframes et-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.duda-hero-scene img{animation:et-float 3.2s ease-in-out infinite}
+/* ---------- seções / manifesto ---------- */
+.section-top{border-bottom-color:var(--line)}
+.section-top>span:first-child{background:var(--et-deep);color:#fff}
+.side-note{color:var(--et-electric)}
+.eyebrow{color:var(--et-electric)}
+.manifesto h2,.projects-intro h2,.game-heading h2,.experience h2,.contact h2{color:var(--et-deep)}
+.manifesto h2 em,.projects-intro h2 em,.game-heading h2 em,.contact h2 em{color:var(--et-electric)}
+.stamp{background:var(--et-deep);color:#fff;border-color:var(--et-electric);box-shadow:5px 5px 0 var(--et-soft);font-family:'Manrope',sans-serif}
+.signature{color:var(--et-deep)} .signature em{color:var(--et-electric)}
+/* ---------- máquina 2.5D ET ---------- */
+.claw-machine{background:linear-gradient(180deg,#FFFFFF,#EAF2FF);border:2px solid var(--et-deep);
+  box-shadow:10px 12px 0 rgba(21,59,117,.16), inset 0 1px 0 #fff}
+.claw-marquee{background:linear-gradient(120deg,var(--et-deep),#1D4E96 55%,var(--et-electric));border-bottom:2px solid var(--et-deep)}
+.claw-marquee-copy h3{font-family:'Manrope',sans-serif}
+.claw-marquee-copy h3 em{color:var(--et-soft)}
+.claw-glass{background:
+  radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.95), transparent 55%),
+  linear-gradient(180deg,#F4F9FF 0%,#E2EEFF 55%,#C9DEFF 100%)}
+.claw-glass::after{background:linear-gradient(115deg,rgba(255,255,255,.5) 0 12%,transparent 26% 78%,rgba(255,255,255,.35) 90% 100%)}
+.claw-deck{background:linear-gradient(180deg,#FFFFFF,#EAF2FF)}
+.claw-move button{border-color:var(--et-deep);color:var(--et-deep);box-shadow:0 4px 0 var(--et-deep);background:#fff}
+.claw-move button:active{background:var(--et-ice)}
+.claw-drop-btn{background:linear-gradient(120deg,var(--et-electric),var(--et-deep));border-color:var(--et-deep);box-shadow:0 5px 0 var(--et-deep);font-family:'JetBrains Mono',monospace}
+.claw-drop-btn b{color:var(--et-soft)}
+.claw-reset-btn{color:var(--et-deep);border-color:var(--et-soft);font-family:'JetBrains Mono',monospace}
+.claw-detail{border:1.5px solid var(--et-deep);background:#fff;box-shadow:5px 5px 0 var(--et-soft)}
+.claw-detail .mono{color:var(--et-electric)}
+.claw-detail h4{font-family:'Manrope',sans-serif;color:var(--et-deep)}
+.claw-detail-level{background:var(--et-deep);color:#fff;font-family:'JetBrains Mono',monospace}
+/* ficha: prova / projeto relacionado */
+.claw-detail-proof{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.claw-detail-proof .mono{font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.claw-proof-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border:1.5px solid var(--et-deep);
+  background:var(--et-deep);color:#fff;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em;cursor:pointer;
+  box-shadow:3px 3px 0 var(--et-soft);text-decoration:none}
+.claw-proof-btn:hover{background:var(--et-electric)}
+.claw-proof-btn:focus-visible{outline:3px solid var(--et-soft);outline-offset:2px}
+/* conjuntos da máquina em tons de azul ET */
+.claw-legend{font-family:'JetBrains Mono',monospace}
+/* ---------- projetos ---------- */
+.project-card{border-color:var(--et-deep);box-shadow:7px 7px 0 var(--et-ice)}
+.project-card:hover{box-shadow:9px 9px 0 var(--et-soft)}
+.project-card .label{background:var(--et-deep);color:#fff;font-family:'JetBrains Mono',monospace}
+.project-expand{background:var(--et-deep);color:#fff;border-color:var(--et-deep);font-family:'JetBrains Mono',monospace}
+.project-expand:hover{background:var(--et-electric)}
+.filter-button{border-color:var(--et-soft);color:var(--et-deep);font-family:'JetBrains Mono',monospace}
+.filter-button.is-active{background:var(--et-deep);color:#fff;border-color:var(--et-deep)}
+/* ---------- playground: Duda's World ---------- */
+.vista-game-section{background:var(--et-ice);border-top-color:var(--et-soft);color:var(--et-ink)}
+.vista-game-section .section-top{color:var(--et-deep);border-bottom-color:var(--et-soft)}
+.vista-game-section .section-top>span:first-child{background:var(--et-deep);color:#fff}
+.vista-game-card{background:var(--et-deep);border-color:var(--et-deep);box-shadow:10px 10px 0 var(--et-soft)}
+.duda-world-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.duda-world-note p{margin:0;font-size:13px;color:#33445E;max-width:520px}
+/* ---------- contato / rodapé ---------- */
+.contact{background:linear-gradient(135deg,var(--et-deep),#1D4E96 60%,var(--et-electric));color:#fff}
+.contact-paper .mono{color:var(--et-soft)}
+.contact h2{color:#fff} .contact h2 em{color:var(--et-soft)}
+.contact .btn.light{background:#fff;color:var(--et-deep);border-color:#fff;box-shadow:5px 5px 0 rgba(169,204,255,.55)}
+footer{background:var(--et-deep);color:var(--et-soft);border-top:1px solid var(--et-electric)}
+footer a{color:#fff}
+.back-top{background:var(--et-deep);color:#fff;border-color:var(--et-deep);box-shadow:4px 4px 0 var(--et-soft)}
+/* foco visível consistente */
+a:focus-visible,button:focus-visible{outline:3px solid var(--et-electric);outline-offset:2px}
+/* movimento reduzido */
+@media (prefers-reduced-motion: reduce){
+  .duda-hero-scene img{animation:none}
+  *{scroll-behavior:auto!important}
+}
+/* ---------- mobile: cena menor, alvos confortáveis ---------- */
+@media (max-width:720px){
+  .duda-hero-scene{width:min(52%,168px);right:0;bottom:-8px}
+  .duda-hero-card{left:0;bottom:14px;max-width:158px;padding:7px 9px}
+  .duda-hero-card span{font-size:10.5px}
+  .et-scroll-hint{bottom:-26px}
+  .claw-proof-btn{width:100%;justify-content:center}
+  .hero-collage{margin-bottom:44px}
+}
+/* refinamento hero desktop: título em 2 linhas equilibradas + Duda sem cobrir a foto */
+@media (min-width:721px){
+  .hero h1{font-size:clamp(3rem,5.2vw,4.6rem)}
+  .duda-hero-scene{width:min(38%,200px);right:-16px;bottom:-20px}
+  .duda-hero-card{left:-16px;bottom:34px}
+}
+/* ajuste fino final do hero: Duda à esquerda da foto, legenda da foto oculta no desktop */
+@media (min-width:721px){
+  .hero-collage .frame>span{display:none}
+  .duda-hero-scene{right:auto;left:-24px;bottom:-26px;width:min(40%,210px)}
+  .duda-hero-card{left:auto;right:-8px;bottom:10px}
+}
